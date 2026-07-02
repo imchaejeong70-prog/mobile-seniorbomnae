@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 미래동행 소식지 7월호</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Noto Sans KR 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 아이콘 로드 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#39b54a',   // 재단 초록색
+                        brandBlue: '#1480b4',    // 재단 파란색
+                        brandOrange: '#F36C21',  // 재단 오렌지색
+                        softYellow: '#FFFBEB'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+            user-select: none;
+        }
+        
+        /* 어르신 전용 3단계 글씨 크기 정의 (기본값인 크게를 훨씬 더 키웠습니다) */
+        .font-level-1 { font-size: 20px; line-height: 1.8; }
+        .font-level-2 { font-size: 24px; line-height: 1.9; }
+        .font-level-3 { font-size: 29px; line-height: 2.0; }
+        
+        .title-level-1 { font-size: 24px; font-weight: 900; }
+        .title-level-2 { font-size: 28px; font-weight: 900; }
+        .title-level-3 { font-size: 33px; font-weight: 900; }
+
+        /* 부드러운 전환 효과 */
+        .transition-all {
+            transition: all 0.25s ease-in-out;
+        }
+
+        /* 탭 버튼 가로 스크롤바 숨기기 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased font-level-2" id="appBody">
+
+    <!-- 상단 고정 헤더 -->
+    <header class="sticky top-0 z-50 bg-white shadow-md border-b-4 border-brandBlue px-4 py-3">
+        <div class="max-w-md mx-auto flex flex-col gap-2">
+            <!-- 로고 및 호수 표시 -->
+            <div class="flex items-center justify-between">
+                <img src="춘천미래동행재단 로고.png" alt="춘천미래동행재단" class="h-11 object-contain" onerror="this.src='재단ci_down3 .png'; this.onerror=function(){this.src='https://placehold.co/240x60/1480b4/ffffff?text=춘천미래동행재단'}">
+                <span class="bg-brandOrange text-white text-xs font-black px-3 py-1 rounded-full animate-pulse">
+                    📅 7월호 소식지
+                </span>
+            </div>
+            
+            <!-- 어르신 전용 화면 조절 도구 (더 큼직하고 누르기 쉬움!) -->
+            <div class="bg-slate-100 p-2 rounded-xl flex items-center justify-center text-base mt-1">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-slate-700 text-sm">🔍 글자 크기:</span>
+                    <button id="btnFont1" onclick="setFontSize(1)" class="w-14 h-10 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-200 text-sm transition-all">보통</button>
+                    <button id="btnFont2" onclick="setFontSize(2)" class="w-16 h-10 rounded-lg bg-slate-800 text-white font-black text-sm transition-all">크게</button>
+                    <button id="btnFont3" onclick="setFontSize(3)" class="w-22 h-10 rounded-lg bg-white border border-slate-300 font-black text-sm transition-all">왕글씨</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 비주얼 배너 -->
+    <div class="bg-gradient-to-br from-brandBlue to-emerald-800 text-white py-8 px-6 text-center">
+        <div class="max-w-md mx-auto">
+            <p class="text-yellow-300 font-black text-lg tracking-widest mb-1">🎈 쉽고 재미있는 모바일 소식지</p>
+            <h2 class="text-3xl font-black leading-tight">
+                행복한 노후, <br><span class="text-yellow-200">7월의 미래동행</span>
+            </h2>
+            <p class="text-slate-200 text-sm mt-2">자세히 읽고 싶은 기사를 터치하여 열어보세요!</p>
+        </div>
+    </div>
+
+    <!-- 어르신용 왕 버튼 탭 메뉴 (터치하기 쉬운 가로 스크롤 메뉴) -->
+    <nav class="sticky top-[118px] z-40 bg-white border-b-2 border-slate-200 shadow-sm overflow-x-auto whitespace-nowrap scroll-smooth no-scrollbar">
+        <div class="max-w-md mx-auto flex px-2 py-3 gap-2">
+            <button onclick="setActiveTab('tab1')" id="tabBtn-tab1" class="px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-brandBlue text-white shadow-md">
+                👴 시니어일자리 이야기
+            </button>
+            <button onclick="setActiveTab('tab2')" id="tabBtn-tab2" class="px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-slate-100 text-slate-600">
+                🌱 신중년 배움터
+            </button>
+            <button onclick="setActiveTab('tab3')" id="tabBtn-tab3" class="px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-slate-100 text-slate-600">
+                🤝 현장 속으로
+            </button>
+            <button onclick="setActiveTab('tab4')" id="tabBtn-tab4" class="px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-slate-100 text-slate-600">
+                💼 참여자 이야기
+            </button>
+            <button onclick="setActiveTab('tab5')" id="tabBtn-tab5" class="px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-slate-100 text-slate-600">
+                🏫 알림마당
+            </button>
+        </div>
+    </nav>
+
+    <!-- 본문 콘텐츠 영역 -->
+    <main class="max-w-md mx-auto px-4 py-6 pb-28 space-y-6" id="newsContent">
+
+        <!-- ================= [탭 1] 시니어일자리 이야기 ================= -->
+        <div id="content-tab1" class="space-y-6">
+            
+            <!-- 기사 1: 우산 리사이클링 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandBlue"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-blue-100 text-brandBlue text-xs font-black px-3 py-1 rounded-full mb-2">☔ 환경보존지원사업단</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        버려진 우산에 숨결을 불어넣다, 지구를 살리는 아름다운 동행
+                    </h3>
+                    
+                    <!-- 사진 구역 -->
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('05.jpg', '폐우산 리사이클링 작업 정성기 선생님')">
+                        <img src="05.jpg" alt="우산 수리" class="w-full h-48 object-cover" onerror="this.src='01.jpg'; this.onerror=function(){this.src='https://placehold.co/600x400/1480b4/ffffff?text=환경보존지원사업단+활동'}">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <!-- 초단순 핵심 요약 -->
+                    <p class="text-brandBlue font-black text-base mb-3"><i class="fa-solid fa-quote-left mr-1"></i> "동료들과 만나 우산을 고쳐 기증하는 하루하루가 인생의 큰 활력소입니다!"</p>
+
+                    <!-- 상세 서랍 (전체 내용 숨김/펼침) -->
+                    <div id="detail-tab1-1" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p class="font-bold text-slate-900">📌 참여동기</p>
+                        <p>등산과 잔잔한 소일거리로 무료하고 의미 없는 날들을 흘러보내고 있던 중 지인을 통해 미래동행재단의 노인 일자리를 알게 되었습니다. 그날로 사무실을 방문하여 적극적 구인을 요청해서 작년 폐우산 재사용 리사이클 사업에서 일을 하게 되었습니다. 가장 먼저 변화된 것은 오전에 출근하여 동료들을 만나는 관계를 맺는 즐거움이었습니다. 약간의 긴장과 사회의 일환이 되었다는 것에 기쁨이었고 생활에 보탬이 되는 급여로 자부심도 가졌습니다.</p>
+                        
+                        <p class="font-bold text-slate-900 mt-4">📌 활동 보람</p>
+                        <p>환경문제가 심각하다는 것은 매스컴을 통해 익히 들어 왔지만 그저 쓰레기 분류나 일회용 용품 줄이는 것만 실천했을 뿐이었습니다. 이 일을 하면서 폐우산을 재활용하여 폐기물 감소, 자원절약, 해양 및 토양 오염 예방으로 심각한 범지구적 환경문제를 내가 몸소 실천하였다는 뿌듯함이 있습니다. 올해 시행된 초등학교 연결은 무척 고무적이라 생각합니다. 우산을 고쳐 쓴다는 메시지는 자원 활용 및 환경문제를 우회적으로 가르쳐주는 교육 효과를 불러와 잘 실행됐으면 합니다. 비 오는 날 누군가에게는 보이지 않는 배려와 사랑을 느끼고, 함께 한다는 동행을 느낄 거라 기대합니다.</p>
+                        
+                        <p class="font-bold text-slate-900 mt-4">📌 드리고 싶은 말씀</p>
+                        <p>이 사업은 계속 이어가고 좀 더 확대했으면 합니다. 폐우산 수거를 공공단체, 학교 등으로 확대하여 환경문제와 함께 나눔과 연결이라는 지역의 연대의식을 함양할 수 있습니다. 한 가지 부탁 말씀은 폐우산을 가지고 오실 때 도저히 고칠 수 없는 폐우산은 잘 판단하셔서 선별해 오셨으면 합니다. 고치는 시간과 인력 낭비는 물론 결국은 고치지 못해 낭비가 심해집니다.</p>
+                        <p class="text-xs text-slate-500 pt-2 border-t border-dashed">인터뷰: 정성기 참여자 / 작성: 지역마케팅 김영민</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab1-1', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '버려진 폐우산에 새 생명을 가득 불어넣습니다! 정성기 참여자님은 우산 리사이클링 사업에 참여하며 매일 동료들을 만나는 관계가 큰 활력이자 자랑이며 보람이라고 말씀하셨습니다.')" class="bg-brandBlue text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 2: 발달장애인 돌봄 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandBlue"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-blue-100 text-brandBlue text-xs font-black px-3 py-1 rounded-full mb-2">💛 돌봄지원사업단</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        따뜻한 인내로 천사들의 손을 잡다, 발달장애인 돌봄
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('02.jpg', '발달장애 돌봄 활동 교실')">
+                        <img src="02.jpg" alt="돌봄 활동" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/1480b4/ffffff?text=발달장애+아동+돌봄+교실'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandBlue font-black text-base mb-3"><i class="fa-solid fa-quote-left mr-1"></i> "압박하는 대신 따뜻한 마음으로 기다려주면 우리 천사들은 다 해냅니다."</p>
+
+                    <!-- 상세 서랍 (인터뷰 전문) -->
+                    <div id="detail-tab1-2" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <div class="bg-slate-50 p-4 rounded-2xl border space-y-3">
+                            <p class="font-black text-slate-900 text-base">🙋‍♂️ 이원호 참여자 답변</p>
+                            <p>2025년과 2026년에 노인일자리로 돌봄지원사업단에 선발되어 참여하게 되었는데 가장 큰 계기는 전경숙 선생님의 제안으로 이루어졌습니다. 우선 노인일자리에 참여하는 것이 출퇴근 시간에 걸어 다니게 되어 건강에도 좋고 사회활동을 하니까 많은 사람들과 어울려서 좋습니다. 발달장애인 분들을 돌봐줘야 하는 일들이 처음에는 어색하고 어려웠지만 사회복지사 자격을 갖고 있고 봉사 경험이 큰 도움이 되어 나중에는 더욱 깊이 이해하게 되고 보람을 느꼈습니다. 저는 그들을 거짓말을 모르는 '천사'라고 부릅니다. 퇴근하면 빨리 내일이 되어 다시 대화하고 돌보고 싶어집니다.</p>
+                            
+                            <hr class="border-slate-200">
+                            
+                            <p class="font-black text-slate-900 text-base">🙋‍♀️ 전경숙 참여자 답변</p>
+                            <p>성당에서 평생 봉사활동을 하며 장애인 돌봄에 관심을 갖게 되어 신청했습니다. 발달장애인들을 돌보는 일은 정말 보람차며, 앞으로도 힘이 닿는 한 계속 같은 일을 하고자 합니다. 이 일을 하면서 성품이나 인생 철학이 더욱 부드럽게 변했습니다. 단 한 번도 화가 난 적이 없고 늘 잘 자라기를 기원하게 됩니다.</p>
+                        </div>
+                        <p class="font-bold text-slate-900 mt-2">🏢 근무장소: 나비소셜컴퍼니</p>
+                        <p>발달장애 아동, 청소년, 성인까지 교육·활동·치유를 돕는 사회적 협동조합입니다. '나비'는 '나(I) + Be'의 뜻으로 발달장애인들이 사회에서 건강하게 존재하기를 바라는 염원을 가득 담고 있습니다.</p>
+                        <p class="text-xs text-slate-500 pt-2 border-t border-dashed">인터뷰 질문자: 국민편의지원사업단 노문영</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab1-2', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '따뜻한 마음으로 기다려주는 발달장애인 돌봄 일자리 이야기입니다. 이원호 어르신과 전경숙 어르신은 성당과 요양시설에서 쌓아온 봉사 경력을 발판 삼아 발달장애인들을 사랑 가득한 손길로 보살피고 있습니다.')" class="bg-brandBlue text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 3: 보건관리지원사업단 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandBlue"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-blue-100 text-brandBlue text-xs font-black px-3 py-1 rounded-full mb-2">🩺 보건관리지원</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        아름다운 삶의 마무리, 존엄한 인생의 마지막 동행
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('03.jpg', '사전연명의료의향서 작성 상담 창구')">
+                        <img src="03.jpg" alt="상담 활동" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/1480b4/ffffff?text=사전연명의료의향서+등록+상담'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandBlue font-black text-base mb-3"><i class="fa-solid fa-quote-left mr-1"></i> "사전의료의향서는 위급한 순간에 처한 가족들에게 주는 큰 배려이자 선물입니다."</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab1-3" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>보건관리지원사업단은 고령사회에 발맞춰 보건복지부가 시행하는 ‘사전연명의료의향서’ 작성을 돕고 알리는 활동을 하고 있습니다. 등록자 300만 명이 넘을 만큼 호응이 큽니다.</p>
+                        <p>춘천미래동행재단은 강원지역 최초 등록 거점 기관으로, 2년 연속 우수 거점기관에 선정되어 활발히 활약하고 있습니다. 누적 등록 1만 3,000건을 돌파하며 생애 말기 존엄성 문화를 넓히는 공로로 2025년 보건복지부장관상을 받았습니다.</p>
+                        <p class="bg-slate-50 p-4 rounded-xl border-l-4 border-brandBlue">
+                            <strong>박복순(69세) 상담사 한마디:</strong><br>
+                            "퇴직 후 상실감을 딛고 이 사업단 창립 때부터 지금까지 헌신적으로 일해오며 행복을 찾았습니다. 남겨진 자식들이 어렵고 힘든 결정을 내리지 않도록 미리 마음의 짐을 덜어주는 행복한 가교 역할을 자부심 있게 이어가겠습니다."
+                        </p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab1-3', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '아름다운 웰다잉을 돕는 보건관리지원사업단 이야기입니다. 박복순 상담사는 사전연명의료의향서 작성 업무를 도우며 인생의 보람과 큰 가치를 다시 찾았다고 말씀하셨습니다.')" class="bg-brandBlue text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 4: 온동네초등돌봄 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandBlue"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-blue-100 text-brandBlue text-xs font-black px-3 py-1 rounded-full mb-2">🎒 늘봄학교 지원</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        퇴직 후 쌓은 전문 노하우, 초등학생 '늘봄학교' 돕는다
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('04.jpg', '온동네초등돌봄 활동 모습')">
+                        <img src="04.jpg" alt="초등 돌봄" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/1480b4/ffffff?text=초등돌봄+지소현+기자+동정'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandBlue font-black text-base mb-3"><i class="fa-solid fa-quote-left mr-1"></i> "어르신께는 당당한 양질의 일자리를, 맞벌이 부모님께는 든든함을!"</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab1-4" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>춘천시의 은퇴 어르신들이 초등학생들의 든든한 ‘등댓불’이 되어 돌아왔습니다. 국가 책임 교육제인 ‘늘봄학교’가 확대됨에 따라, 지역 어르신들의 은퇴 경력을 돌봄 서비스와 결합한 ‘온동네초등돌봄’ 사업이 성공적으로 추진 중입니다.</p>
+                        <p>현재 가산, 남부, 소양, 퇴계 등 40여 개 현장에 120명의 어르신이 활기차게 배치되어 활약하고 있습니다. 어르신들은 단순히 청소만 하는 단순 보조를 넘어 숙제 지도, 교구 관리, 학교생활 전반 안전 귀가까지 세심히 돌봅니다. 학부모님들의 만족도가 아주 높습니다.</p>
+                        <p class="text-xs text-slate-500 pt-2 border-t border-dashed">지소현 기자 보도</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab1-4', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '늘봄학교에서 아이들의 숙제를 도와주고 하교길 안전을 가이드하는 온동네 초등 돌봄 사업단 소식입니다. 춘천시내 백이십명의 어르신이 참여 중입니다.')" class="bg-brandBlue text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 5: 취약계층 교육지원서비스 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandBlue"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-blue-100 text-brandBlue text-xs font-black px-3 py-1 rounded-full mb-2">👵 취약계층 교육지원</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        사암2리 복사꽃 마을의 신뢰 한 몸에 받는 건강지킴이
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('01.jpg', '사암2리 노인회관 헬스케어 스테이션 측정 현장')">
+                        <img src="01.jpg" alt="헬스케어 활동" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/1480b4/ffffff?text=사암2리+노인회관+김용래+참여자'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandBlue font-black text-base mb-3"><i class="fa-solid fa-quote-left mr-1"></i> "어머니 아버지를 모시는 효도의 마음으로 매일 일하고 있습니다."</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab1-5" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>사암2리 복사꽃 수레마을 노인회관에서는 김용래(81세) 참여자가 활약하고 있습니다. 나이가 아주 많거나 농사를 지을 수 없는 취약계층 어르신들을 위해 여러 가지 행정 지원과 건강 측정 서비스를 제공해오고 있습니다.</p>
+                        <p>가장 인기가 있는 것은 회관에 설치된 <strong>Healthcare Station(헬스케어 기기)</strong>을 통한 혈압, 인바디 등의 정확한 건강 측정 보조입니다. 또한, 매주 스마트TV를 켜서 율동 체조와 웃음 치료 프로그램을 매칭하여 운영하고 있습니다. 평소 어르신들이 가장 어려워하시는 복잡한 스마트폰 교육도 자상히 해주셔서 마을의 존경과 따뜻한 사랑을 듬뿍 한 몸에 받고 계십니다.</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab1-5', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '사암 이리 노인회관에서 여가 건강 관리 장비를 보조하며 참사랑을 나누는 김용래 참여자의 훈훈한 감동 일자리 이야기입니다.')" class="bg-brandBlue text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ================= [탭 2] 신중년 배움터 ================= -->
+        <div id="content-tab2" class="space-y-6 hidden">
+            
+            <!-- 기사 1: 초록지구의 날 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandOrange"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-orange-100 text-brandOrange text-xs font-black px-3 py-1 rounded-full mb-2">🌿 도시정원사</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        초록지구의 날, 나만의 예쁜 미니정원 만들기
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('06.jpg', '초록지구의 날 미니정원 만들기 체험 행사')">
+                        <img src="06.jpg" alt="미니정원" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/F36C21/ffffff?text=초록지구의날+정원체험'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandOrange font-black text-base mb-3"><i class="fa-solid fa-leaf mr-1"></i> 아카데미 정원관리사 교육생 11명이 200여 시민과 나눈 정원 가꾸기 체험!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab2-1" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>4월 25일, 춘천시청 광장에서 개최된 ‘초록지구의 날’ 행사에서 우리 재단 미래동행아카데미 수강생 11명이 그동안 배운 전문적인 정원 가꾸기 관리 기술을 발휘하여 시민들과 함께 성황리에 화초 심기 체험 행사를 펼쳤습니다.</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab2-1', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '초록지구의 날 행사에서 미래동행 아카데미 수강생들이 가꿔 온 기술을 활용해 시민들에게 멋진 미니 정원 가꾸기 기술을 나눠주었습니다.')" class="bg-brandOrange text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 2: 봄내길 야간 걷기 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandOrange"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-orange-100 text-brandOrange text-xs font-black px-3 py-1 rounded-full mb-2">🚶‍♂️ 야간 걷기</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        "달빛 아래 건강 한 걸음" 457명이 완주한 공지천 축제!
+                    </h3>
+                    
+                    <!-- 여러 장의 사진을 보여주는 사진 그리드 -->
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <div class="rounded-xl overflow-hidden border cursor-zoom-in relative group" onclick="openPhotoModal('07.jpg', '봄내길 야간 걷기 출발 전 단체 사진')">
+                            <img src="07.jpg" alt="봄내길1" class="w-full h-24 object-cover" onerror="this.src='https://placehold.co/300x200/F36C21/ffffff?text=출발+대기'">
+                        </div>
+                        <div class="rounded-xl overflow-hidden border cursor-zoom-in relative group" onclick="openPhotoModal('08.png', '불빛 가득한 걷기 대열')">
+                            <img src="08.png" alt="봄내길2" class="w-full h-24 object-cover" onerror="this.src='https://placehold.co/300x200/F36C21/ffffff?text=공지천+보행'">
+                        </div>
+                        <div class="rounded-xl overflow-hidden border cursor-zoom-in relative group" onclick="openPhotoModal('09.png', '야광 풍선을 들고 걷는 시민들')">
+                            <img src="09.png" alt="봄내길3" class="w-full h-24 object-cover" onerror="this.src='https://placehold.co/300x200/F36C21/ffffff?text=야광+풍선'">
+                        </div>
+                        <div class="rounded-xl overflow-hidden border cursor-zoom-in relative group" onclick="openPhotoModal('10.jpg', '완주 후 상공을 장식한 아름다운 드론쇼')">
+                            <img src="10.jpg" alt="봄내길4" class="w-full h-24 object-cover" onerror="this.src='https://placehold.co/300x200/F36C21/ffffff?text=하늘+드론쇼'">
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-center text-xs font-bold mb-3">📸 사진을 터치하시면 아주 크게 돋보기로 볼 수 있습니다!</p>
+
+                    <p class="text-brandOrange font-black text-base mb-3"><i class="fa-solid fa-moon mr-1"></i> 올바른 보행 체조와 완주 후 펼쳐진 별빛 감동 드론쇼까지!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab2-2" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>지난 4월 18일 저녁, 춘천 대표 산책로인 봄내길 4코스(공지천 일대)에서 총 457명의 많은 시민이 모여 봄밤의 정취를 가득 만끽했습니다.</p>
+                        <p class="bg-orange-50 p-3 rounded-xl">
+                            ✅ <strong>걷기 메이트들의 활약:</strong> 보건소 걷기 메이트와 함께 준비 운동을 하여 한 명의 부상 없이 안전하게 마쳤습니다.<br>
+                            ✅ <strong>안전한 보행:</strong> 봄내길 활성화 사업단 어르신 4명이 야간 위험 코스 길 안내 요원으로 철저히 지켰습니다.<br>
+                            ✅ <strong>별빛 가득한 드론쇼:</strong> 완주 후 펼쳐진 다채로운 소양강 드론쇼는 최고의 감동을 주었습니다.
+                        </p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab2-2', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '봄내길 야간 걷기 행사 소식입니다. 사백오십칠 명의 춘천 시민이 공지천 일대에서 봄내길 걷기에 동참했으며, 안전하게 드론쇼를 보며 완주하였습니다.')" class="bg-brandOrange text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 3: 춘천시민강사 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandOrange"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-orange-100 text-brandOrange text-xs font-black px-3 py-1 rounded-full mb-2">🎓 강사 양성</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        은퇴 후 나의 경력, 이웃에게 알립니다!
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('11.jpg', '춘천시민강사 활성화 접수 및 안내')">
+                        <img src="11.jpg" alt="시민강사 안내" class="w-full h-auto object-contain" onerror="this.src='https://placehold.co/600x400/F36C21/ffffff?text=춘천시민강사+활성화+사업'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandOrange font-black text-base mb-3"><i class="fa-solid fa-circle-info mr-1"></i> 하나50+컬처뱅크와 협업하는 소규모 시민 평생교육!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab2-3" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>재단은 신중년의 축적된 오랜 경험과 전공 노하우가 이웃에 보람되게 환원될 수 있도록 춘천시민강사 활성화 발굴을 돕고 있습니다.</p>
+                        <p>하반기 중 ‘하나50+컬처뱅크’를 중심으로 소규모 고품격 강의 개설을 지원함으로써 지역사회 평생교육 활성화에 이바지하고 수강 기회를 제공할 계획입니다.</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab2-3', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '춘천시민강사 사업단입니다. 시니어분들의 값진 은퇴 지식과 전문성을 바탕으로 양질의 강의를 개설할 수 있도록 육성하는 과정입니다.')" class="bg-brandOrange text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 4: 시니어티처 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandOrange"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-orange-100 text-brandOrange text-xs font-black px-3 py-1 rounded-full mb-2">📱 디지털 스쿨</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        스마트폰과 음식 키오스크 무인 주문, 이제 아주 자신 있어요!
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('12.jpg', '찾아가는 시니어 디지털금융교육 현장')">
+                        <img src="12.jpg" alt="디지털 교육" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/F36C21/ffffff?text=찾아가는+디지털스쿨+교실'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandOrange font-black text-base mb-3"><i class="fa-solid fa-mobile-screen-button mr-1"></i> 카카오 임팩트가 돕고 시니어금융교육협의회가 함께한 교실!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab2-4" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>지역사회 스마트기기 활용 격차 해소를 위해 카카오 임팩트 지원사업과 협력하여 ‘찾아가는 시니어 디지털 스쿨’ 강사 양성과정을 마쳤습니다.</p>
+                        <p>어르신 강사가 또래 어르신들을 자상하게 찾아가 카카오톡 사용법, 기차표 예매하기, 식당 무인 키오스크 주문 등을 알기 쉽게 알려드리는 해결사가 될 준비를 마쳤습니다.</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab2-4', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '스마트폰과 무인 키오스크 활용을 같은 눈높이에서 일대일로 쉽게 가르쳐주는 찾아가는 시니어 디지털 학교 소식입니다.')" class="bg-brandOrange text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ================= [탭 3] 현장 속으로 ================= -->
+        <div id="content-tab3" class="space-y-6 hidden">
+            
+            <!-- 기사 1: 봄봄주먹밥 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandGreen"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-green-100 text-brandGreen text-xs font-black px-3 py-1 rounded-full mb-2">🍙 춘천시니어클럽</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        정성 담아 동글동글 빚은 주먹밥, 대학생 응원 도시락!
+                    </h3>
+                    
+                    <div class="rounded-2xl overflow-hidden mb-4 border shadow-sm cursor-zoom-in relative group" onclick="openPhotoModal('18.png', '정성을 가득 눌러 담은 봄봄주먹밥 수제 영양 도시락')">
+                        <img src="18.png" alt="봄봄주먹밥" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/39b54a/ffffff?text=수제+봄봄주먹밥+도시락'">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded-md font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 크게 보기
+                        </div>
+                    </div>
+
+                    <p class="text-brandGreen font-black text-base mb-3"><i class="fa-solid fa-heart mr-1"></i> 어르신들이 신선한 재료로 아침에 손수 빚는 영양 만점 식사!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab3-1" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>봄봄주먹밥 사업단은 어르신이 즐겁게 만드는 행복한 일자리 식당으로, 맛있는 먹거리 지원과 소중한 소득 보전을 함께 가꾸는 공동체 일터입니다.</p>
+                        <p>지난 4월에는 <strong>한림대학교 시험기간 '천원의 아침밥' 응원 간편식 도시락 납품</strong>을 성공적으로 완료하여 학생들의 뜨거운 찬사와 맛의 신뢰를 가득 얻었습니다.</p>
+                        <div class="bg-slate-100 p-4 rounded-xl border-l-4 border-brandGreen space-y-1">
+                            <p class="font-bold text-slate-800">☎ 단체 주문 및 문의 정보</p>
+                            <p><strong>가게:</strong> 춘천시 백령로 127, 1층</p>
+                            <p><strong>전화:</strong> <a href="tel:07078168293" class="text-brandBlue font-extrabold underline">070-7816-8293</a> (터치 시 전화 걸기)</p>
+                        </div>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab3-1', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '춘천 시니어클럽 봄봄주먹밥 사업단입니다. 어르신들의 든든한 일자리와 함께 지역 주민과 아이들에게 국산 영양 수제 도시락을 맛깔나게 판매하고 있습니다.')" class="bg-brandGreen text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 2: ESG 환경사업단 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandGreen"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-green-100 text-brandGreen text-xs font-black px-3 py-1 rounded-full mb-2">🌎 친환경 보급</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        가치 있는 일자리, 유용 미생물 보급과 유튜브 제작
+                    </h3>
+                    
+                    <p class="text-brandGreen font-black text-base mb-3"><i class="fa-solid fa-recycle mr-1"></i> 미생물 EM 보급으로 수질 정화와 친환경 교육 활성화!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab3-2" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p class="font-bold text-slate-800">🌱 ESG 환경사업단 활동</p>
+                        <p>10명의 단원이 춘천시 영서로 사업장에서 유용 미생물(EM) 발효액을 직접 생산하여 친환경 수질 정화 보급을 위해 아파트 공동주택 단지와 주요 기관에 정성스레 공급하고 있습니다.</p>
+                        
+                        <p class="font-bold text-slate-800 mt-3">🎥 신중년 콘텐듀서 & 컨설턴트</p>
+                        <p>4명의 단원이 공식 유튜브 채널에 세대 소통과 정겨운 우리 일자리 소식 영상을 손수 기획·제작하여 업로드하고 있습니다. 또한 2명의 상담사는 동료들에게 노후생활 4대 분야 연계 상담을 알기 쉽게 전하고 있습니다.</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab3-2', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '유용 미생물 발효액을 보급하는 친환경 이에스지 환경 사업단과 유튜브 동영상을 기획하는 콘텐듀서 소식입니다.')" class="bg-brandGreen text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ================= [탭 4] 참여자 이야기 ================= -->
+        <div id="content-tab4" class="space-y-6 hidden">
+            
+            <!-- 기사 1: 동아리 및 사회공헌 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandGreen"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-green-100 text-brandGreen text-xs font-black px-3 py-1 rounded-full mb-2">⛵ 동아리 지원</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        의암호의 푸른 바람을 가르는 은빛 질주 동호회!
+                    </h3>
+                    
+                    <p class="text-brandGreen font-black text-base mb-3"><i class="fa-solid fa-wind mr-1"></i> 카누 타고 호수 정화 픽과 노래장구 공연 동호회까지!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab4-1" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>전원 50세 이상 시니어 10개 동아리를 선발하여 활발한 취미·봉사 나눔 활동을 펼치고 있습니다.</p>
+                        <p class="bg-slate-50 p-3 rounded-xl">
+                            🎈 <strong>소양강 윈드서핑:</strong> 의암호 물살을 가르며 푸른 바람을 즐기는 열정적인 정기 세일링을 가집니다.<br>
+                            🎈 <strong>아름다운 오카리나 & 색소폰:</strong> 요양원이나 주간보호센터를 보람되게 방문하여 가요·민요 음악을 주간 연주하는 행복 봉사를 가집니다.<br>
+                            🎈 <strong>카누잉-픽 동아리:</strong> 수려한 호수 청정을 위해 직접 카누를 타고 물가의 쓰레기를 건져 수거하는 친환경 동아리입니다.
+                        </p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab4-1', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '소양강 윈드서핑을 가르고, 오카리나 연주 봉사를 하며, 카누를 타고 의암호 호수 정화를 도우는 행복한 은퇴 동아리 활동 동정입니다.')" class="bg-brandGreen text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 2: 문화체험 나들이 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandGreen"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-green-100 text-brandGreen text-xs font-black px-3 py-1 rounded-full mb-2">🚌 시니어 소풍</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        포천에서 동해까지, 맛있는 밥상 나누며 봄나들이!
+                    </h3>
+                    
+                    <p class="text-brandGreen font-black text-base mb-3"><i class="fa-solid fa-camera mr-1"></i> 오랜 동료들과 예쁜 단체사진도 찍고 웃음꽃을 피우는 야외 힐링!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab4-2" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>춘천시니어클럽은 일자리에 한 해 동안 열심히 참여하신 참여자 어르신들의 노고를 깊이 위로하고 문화를 향유하고자 따뜻한 야외 힐링 나들이를 진행했습니다.</p>
+                        <p>포천, 속초, 강릉 등 어르신들이 원하셨던 다채로운 청정 지역을 선정하여 다녀왔으며, 오랜 동료들과 예쁜 기념사진도 가득 남기고 정서적 유대를 돈독히 쌓는 즐거운 시간이 되었습니다.</p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab4-2', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '겨우내 움츠렸던 어르신들을 위해 안전하게 동해안 일대로 포천과 속초 힐링 문화 소풍을 성공적으로 다녀온 나들이 소식입니다.')" class="bg-brandGreen text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ================= [탭 5] 알림마당 ================= -->
+        <div id="content-tab5" class="space-y-6 hidden">
+            
+            <!-- 기사 1: 노후준비지원센터 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandOrange"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-orange-100 text-brandOrange text-xs font-black px-3 py-1 rounded-full mb-2">💡 노후 설계</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        100세 시대, 든든한 내 인생의 맞춤 설계소
+                    </h3>
+                    
+                    <p class="text-brandOrange font-black text-base mb-3"><i class="fa-solid fa-circle-check mr-1"></i> 건강, 재무, 대인관계 전문가의 정밀 일대일 검진 지원!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab5-1" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <p>춘천지역노후준비지원센터는 막막하게 느끼시는 퇴직 노후생활을 체계적으로 든든히 보조해 드리는 전문 무료 공공 컨설팅 기관입니다.</p>
+                        <p class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                            ⭐ <strong>4대 분야 종합 진단:</strong> 노후 필수 영역인 건강 습관 관리, 생활비 재무 설계, 여가 활용, 이웃 관계 등을 전문가와 정밀하게 체크합니다.<br>
+                            ⭐ <strong>해결 솔루션:</strong> 진단을 마친 뒤 어떤 동아리나 평생강좌를 들을지, 맞춤형 가이드 조언을 친절히 제공해 드립니다.
+                        </p>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab5-1', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '춘천지역 노후준비지원센터 소식입니다. 건강과 가계 재무 상담 등을 꼼꼼하게 설계해 드리는 친절한 상담소입니다.')" class="bg-brandOrange text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 기사 2: 주요 하반기 계획 -->
+            <article class="bg-white rounded-3xl shadow-md border-2 border-slate-100 overflow-hidden transition-all">
+                <div class="h-3 bg-brandOrange"></div>
+                <div class="p-6">
+                    <span class="inline-block bg-orange-100 text-brandOrange text-xs font-black px-3 py-1 rounded-full mb-2">📅 2026 하반기</span>
+                    <h3 class="article-title text-slate-900 mb-3 leading-snug font-extrabold">
+                        놓치면 안 되는 하반기 주요 미래동행 일정표
+                    </h3>
+                    
+                    <p class="text-brandOrange font-black text-base mb-3"><i class="fa-solid fa-calendar-days mr-1"></i> 사회공헌단 가동 및 가을 봄내길 걷기 축제 예정!</p>
+
+                    <!-- 상세 서랍 -->
+                    <div id="detail-tab5-2" class="hidden text-slate-700 space-y-4 pt-4 border-t border-slate-100 text-base leading-relaxed">
+                        <div class="space-y-3">
+                            <div class="p-3 bg-slate-50 rounded-xl border-l-4 border-brandOrange">
+                                <p class="font-black text-slate-900 text-sm">💡 중장년 사회공헌 지원 (6월~)</p>
+                                <p class="text-xs text-slate-600 mt-1">최종 엄선된 17개 사회봉사단의 따뜻한 대면 나눔이 정식 시작됩니다.</p>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border-l-4 border-brandOrange">
+                                <p class="font-black text-slate-900 text-sm">💡 스마트 AI 디지털 활용 교육 (하반기)</p>
+                                <p class="text-xs text-slate-600 mt-1">최신 인공지능 생활 활용법과 상담사 양성 강의반이 아카데미에 열립니다.</p>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border-l-4 border-brandOrange">
+                                <p class="font-black text-slate-900 text-sm">💡 공지천 가을 걷기 대행사 (9월 예정)</p>
+                                <p class="text-xs text-slate-600 mt-1">시원한 가을바람을 느끼는 500명 대규모 주·야간 봄내길 걷기 행사를 준비 중입니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 하단 제어 바 -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+                        <button onclick="toggleDetail('detail-tab5-2', this)" class="bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> <span class="btn-text">자세히 읽기</span>
+                        </button>
+                        <button onclick="readText(this, '하반기 주요 알림 일정입니다. 아카데미 추가 개강과 구월 봄내길 가을 걷기 행사를 든든히 기획하고 있으니 꼭 참고해 주세요.')" class="bg-brandOrange text-white font-black text-sm px-3.5 py-3 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> 듣기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- 어르신용 스탬프 칭찬 퀴즈마당 (완벽한 경고창 대체 피드백 탑재!) -->
+        <section class="bg-softYellow p-6 rounded-3xl border-2 border-yellow-300 shadow-sm text-center">
+            <h4 class="text-xl font-black text-brandOrange mb-1">🎯 7월호 독자 퀴즈 타임!</h4>
+            <p class="text-sm font-bold text-slate-600 mb-4">정답을 맞히면 특별 우대 쿠폰을 즉시 드려요!</p>
+            
+            <div class="bg-white p-5 rounded-2xl border border-yellow-200">
+                <p class="font-black text-slate-900 leading-snug text-lg">
+                    "매일 아침 국산 신선한 재료로 정성을 다해 빚어서 판매하는 춘천시니어클럽의 대표 수제 주먹밥 사업단 이름은 무엇일까요?"
+                </p>
+                
+                <div class="grid grid-cols-2 gap-3 mt-5 text-base font-bold">
+                    <button onclick="checkQuiz(this, false)" class="p-3.5 bg-slate-100 rounded-xl hover:bg-slate-200 transition-all text-slate-700">
+                        1️⃣ 들꽃국수
+                    </button>
+                    <button onclick="checkQuiz(this, true)" class="p-3.5 bg-slate-100 rounded-xl hover:bg-slate-200 transition-all text-slate-700">
+                        2️⃣ 봄봄주먹밥
+                    </button>
+                </div>
+                <!-- 오답 시 나오는 친절하고 부드러운 안내 피드백 구역 (경고창 금지 규칙 완벽 준수) -->
+                <p id="quizFeedback" class="text-sm font-bold text-red-600 mt-3 hidden"></p>
+            </div>
+            
+            <!-- 퀴즈 정답 시 펼쳐지는 축하 보상 창 -->
+            <div id="quizResult" class="mt-4 hidden animate-bounce space-y-3">
+                <p class="text-brandGreen font-black text-xl">🎉 와아! 참 잘하셨습니다! 정답입니다! 👍</p>
+                <div class="inline-flex items-center gap-2 bg-emerald-100 px-4 py-1.5 rounded-full text-brandGreen font-bold text-xs">
+                    💮 참 잘했어요 칭찬 도장 쾅!
+                </div>
+                <!-- 특별 쿠폰 증정 링크 -->
+                <div class="pt-2">
+                    <a href="#" onclick="showGiftCoupon(event)" class="inline-flex items-center justify-center gap-2 w-full bg-brandOrange text-white font-black text-base py-3.5 px-4 rounded-2xl shadow-md hover:bg-orange-600 transition-all">
+                        🎁 정답 선물: 할인 쿠폰 받기 (터치)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 팝업: 정답자 우대 특별 쿠폰 모달 창 -->
+    <div id="couponModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-4 border-brandOrange">
+            <div class="bg-brandOrange text-white text-center py-4 px-6">
+                <h3 class="text-xl font-black">🎉 퀴즈 정답 축하 쿠폰</h3>
+                <p class="text-xs text-orange-100 mt-1">화면을 보여주시면 할인 혜택을 드립니다!</p>
+            </div>
+            <div class="p-6 text-center space-y-4">
+                <div class="border-4 border-dashed border-slate-200 p-4 rounded-2xl bg-slate-50 relative">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brandGreen text-white text-[10px] font-bold px-3 py-1 rounded-full">
+                        춘천시니어클럽 맛있는 우대권
+                    </span>
+                    <h4 class="text-2xl font-black text-slate-800 mt-2">🍙 봄봄주먹밥 쿠폰</h4>
+                    <p class="text-brandOrange text-3xl font-black mt-2">10% 즉시 할인</p>
+                    <p class="text-xs text-slate-500 mt-3">단체 예약 주문 및 매장 이용 가능</p>
+                </div>
+                
+                <p class="text-sm text-slate-600 font-bold leading-relaxed">
+                    봄봄주먹밥 매장으로 즉시 전화를 걸거나, 위치 정보를 확인해 보세요!
+                </p>
+
+                <div class="grid grid-cols-2 gap-2 text-sm font-black">
+                    <a href="tel:07078168293" class="bg-brandBlue text-white py-3.5 rounded-xl flex items-center justify-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-phone"></i> 바로 전화걸기
+                    </a>
+                    <button onclick="closeCouponAndGoToTab()" class="bg-brandGreen text-white py-3.5 rounded-xl flex items-center justify-center gap-1 shadow-sm">
+                        📍 매장 위치·정보
+                    </button>
+                </div>
+            </div>
+            <div class="bg-slate-100 px-6 py-3 text-center border-t border-slate-200">
+                <button onclick="document.getElementById('couponModal').classList.add('hidden')" class="text-sm font-black text-slate-500 hover:text-slate-800">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 팝업: 왕 사진 돋보기 모달창 (어르신 전용 사진 확대) -->
+    <div id="photoZoomModal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex flex-col justify-center items-center p-4 hidden" onclick="closePhotoModal()">
+        <div class="absolute top-4 right-4 z-50">
+            <button onclick="closePhotoModal()" class="w-12 h-12 bg-white/20 text-white rounded-full text-2xl flex items-center justify-center hover:bg-white/40">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="max-w-md w-full flex flex-col items-center justify-center" onclick="event.stopPropagation()">
+            <img id="zoomTargetImg" src="" alt="확대 사진" class="max-w-full max-h-[70vh] rounded-2xl object-contain border-4 border-white shadow-2xl">
+            <p id="zoomCaption" class="text-white text-base font-black mt-4 text-center bg-black/50 px-4 py-2 rounded-xl"></p>
+            <p class="text-slate-300 text-xs mt-2"><i class="fa-solid fa-info-circle"></i> 화면 빈 곳을 누르시면 다시 소식지로 돌아갑니다.</p>
+        </div>
+    </div>
+
+    <!-- TTS 오디오 재생 컨트롤 하단 고정바 -->
+    <div id="speechPlayerBar" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-slate-900/95 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-2xl z-50 flex items-center justify-between hidden transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandOrange opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-brandOrange"></span>
+            </span>
+            <div class="text-xs">
+                <p class="font-bold text-slate-200">소식지 목소리 듣는 중...</p>
+                <p id="speechCurrentText" class="text-slate-400 text-[10px] truncate max-w-[180px]"></p>
+            </div>
+        </div>
+        <button onclick="stopSpeech()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-xs font-black rounded-lg transition-all flex items-center gap-1">
+            <i class="fa-solid fa-circle-stop"></i> 멈춤
+        </button>
+    </div>
+
+    <!-- 하단 쉬운 조작 네비게이션 메뉴바 -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-3 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-40">
+        <div class="max-w-md mx-auto flex items-center justify-around text-center">
+            <button onclick="location.reload()" class="flex-1 flex flex-col items-center gap-1 text-brandBlue">
+                <i class="fa-solid fa-arrows-rotate text-xl"></i>
+                <span class="text-xs font-black">새로고침</span>
+            </button>
+            <button onclick="scrollToTop()" class="flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-brandOrange transition-all">
+                <i class="fa-solid fa-chevron-up text-xl"></i>
+                <span class="text-xs font-black">맨 위로</span>
+            </button>
+            <a href="tel:0332425060" class="flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-brandGreen transition-all">
+                <i class="fa-solid fa-phone-flip text-xl"></i>
+                <span class="text-xs font-black">재단 상담</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // 기본 폰트 크기 조절 상태 (처음부터 큰 글자로 시작!)
+        let currentFontSize = 2;
+        let speechUtterance = null;
+
+        // 폰트 조절 기능 구현 (조절 버튼의 가독성과 크기 강화)
+        function setFontSize(level) {
+            currentFontSize = level;
+            const body = document.getElementById('appBody');
+            
+            body.classList.remove('font-level-1', 'font-level-2', 'font-level-3');
+            body.classList.add(`font-level-${level}`);
+            
+            // 모든 제목 요소 크기도 연동 조절
+            document.querySelectorAll('.article-title').forEach(el => {
+                el.classList.remove('title-level-1', 'title-level-2', 'title-level-3');
+                el.classList.add(`title-level-${level}`);
+            });
+            
+            // 버튼 디자인 갱신
+            for(let i=1; i<=3; i++) {
+                const btn = document.getElementById(`btnFont${i}`);
+                if(i === level) {
+                    btn.className = "w-16 h-10 rounded-lg bg-slate-800 text-white font-black text-sm transition-all";
+                } else {
+                    btn.className = "w-14 h-10 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-200 text-sm transition-all";
+                }
+            }
+        }
+
+        // 서랍 열기/닫기 기능 (자세히 읽기 / 접기)
+        function toggleDetail(detailId, btn) {
+            const detailDiv = document.getElementById(detailId);
+            const textSpan = btn.querySelector('.btn-text');
+            const icon = btn.querySelector('i');
+
+            if(detailDiv.classList.contains('hidden')) {
+                detailDiv.classList.remove('hidden');
+                textSpan.textContent = "내용 접기";
+                icon.className = "fa-solid fa-chevron-up";
+                btn.className = "bg-brandOrange text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm";
+            } else {
+                detailDiv.classList.add('hidden');
+                textSpan.textContent = "자세히 읽기";
+                icon.className = "fa-solid fa-book-open";
+                btn.className = "bg-slate-800 text-white font-black text-sm px-4 py-3 rounded-xl flex items-center gap-1 shadow-sm";
+            }
+        }
+
+        // 탭 변경 제어
+        function setActiveTab(tabId) {
+            const tabs = ['tab1', 'tab2', 'tab3', 'tab4', 'tab5'];
+            tabs.forEach(t => {
+                document.getElementById(`content-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tabBtn-${t}`);
+                btn.className = "px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-slate-100 text-slate-600";
+            });
+            
+            // 선택한 탭 보이기
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            
+            // 선택한 탭 버튼 하이라이트
+            const activeBtn = document.getElementById(`tabBtn-${tabId}`);
+            if (tabId === 'tab1' || tabId === 'tab5') {
+                activeBtn.className = "px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-brandBlue text-white shadow-md";
+            } else if (tabId === 'tab2' || tabId === 'tab4') {
+                activeBtn.className = "px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-brandOrange text-white shadow-md";
+            } else {
+                activeBtn.className = "px-5 py-3.5 rounded-2xl font-black text-base transition-all bg-brandGreen text-white shadow-md";
+            }
+            
+            // 음성 낭독 중지
+            stopSpeech();
+        }
+
+        // 사진 돋보기 팝업 열기
+        function openPhotoModal(imgSrc, captionText) {
+            const modal = document.getElementById('photoZoomModal');
+            const targetImg = document.getElementById('zoomTargetImg');
+            const caption = document.getElementById('zoomCaption');
+
+            targetImg.src = imgSrc;
+            caption.textContent = captionText;
+            modal.classList.remove('hidden');
+            
+            targetImg.onerror = function() {
+                this.src = `https://placehold.co/600x400/1480b4/ffffff?text=${encodeURIComponent(captionText)}`;
+            };
+        }
+
+        // 사진 돋보기 팝업 닫기
+        function closePhotoModal() {
+            document.getElementById('photoZoomModal').classList.add('hidden');
+        }
+
+        // 퀴즈 결과 체크
+        function checkQuiz(btn, isCorrect) {
+            const resultDiv = document.getElementById('quizResult');
+            const feedback = document.getElementById('quizFeedback');
+            feedback.classList.add('hidden');
+            
+            if(isCorrect) {
+                resultDiv.classList.remove('hidden');
+                btn.className = "p-3.5 bg-brandGreen text-white rounded-xl transition-all font-black text-base shadow-md";
+                
+                const wrongBtn = btn.previousElementSibling || btn.nextElementSibling;
+                if(wrongBtn) {
+                    wrongBtn.className = "p-3.5 bg-slate-100 rounded-xl hover:bg-slate-200 transition-all text-slate-700 font-bold text-base";
+                }
+                readText(null, "축하합니다! 정답을 맞추셨습니다. 아래 선물받기 버튼을 터치해 보세요!");
+            } else {
+                resultDiv.classList.add('hidden');
+                feedback.textContent = "❌ 아쉽습니다! '현장 속으로' 소식지의 봄봄주먹밥 기사를 잘 읽어보시면 정답이 보입니다.";
+                feedback.classList.remove('hidden');
+                readText(null, "아쉽습니다! 현장 속으로 소식지에 정답이 있습니다. 다시 한번 맞추어 보세요.");
+            }
+        }
+
+        // 쿠폰 모달창 띄우기
+        function showGiftCoupon(e) {
+            e.preventDefault();
+            document.getElementById('couponModal').classList.remove('hidden');
+            readText(null, "퀴즈를 맞추신 어르신께 감사의 마음을 담아 봄봄주먹밥 10% 우대 쿠폰을 드립니다!");
+        }
+
+        // 쿠폰 창을 닫고 봄봄주먹밥이 있는 탭으로 이동
+        function closeCouponAndGoToTab() {
+            document.getElementById('couponModal').classList.add('hidden');
+            setActiveTab('tab3');
+            
+            setTimeout(() => {
+                const targetArticle = document.querySelector('#content-tab3 article');
+                if (targetArticle) {
+                    targetArticle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+        }
+
+        // 목소리 낭독 기능 (TTS)
+        function readText(btn, msg) {
+            if(window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
+            
+            speechUtterance = new SpeechSynthesisUtterance(msg);
+            speechUtterance.lang = 'ko-KR';
+            speechUtterance.rate = 0.85; // 어르신을 위해 차분한 정속 속도로 조정
+            
+            const bar = document.getElementById('speechPlayerBar');
+            const textDisplay = document.getElementById('speechCurrentText');
+            
+            textDisplay.textContent = msg;
+            bar.classList.remove('hidden');
+            
+            speechUtterance.onend = function() {
+                bar.classList.add('hidden');
+            };
+            
+            window.speechSynthesis.speak(speechUtterance);
+        }
+
+        function stopSpeech() {
+            window.speechSynthesis.cancel();
+            document.getElementById('speechPlayerBar').classList.add('hidden');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
